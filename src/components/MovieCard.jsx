@@ -1,8 +1,9 @@
 import React from 'react'
-import { Card, Badge } from 'react-bootstrap'
+import { Card, Badge, Button } from 'react-bootstrap'
+import { Link } from 'react-router-dom'
 
-function MovieCard({ titre, description, posterURL, note }) {
-  const etoiles = '⭐'.repeat(Math.round(note / 2))
+function MovieCard({ id, titre, description, posterURL, note }) {
+    const etoiles = '⭐'.repeat(Math.round(note / 2))
 
   return (
     <Card style={{
@@ -34,6 +35,14 @@ function MovieCard({ titre, description, posterURL, note }) {
         <Card.Text style={{ fontSize: '12px', color: '#666', lineHeight: '1.5' }}>
           {description}
         </Card.Text>
+        <Button
+          as={Link}
+          to={`/movie/${id}`}
+          variant="warning"
+          className="w-100 mt-2"
+         >
+          Voir les détails
+        </Button>
       </Card.Body>
     </Card>
   )
